@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E5C5B">
+  <meta name="description" content="Feria Sixseven: una presentación interactiva sobre expresiones cuadráticas, áreas y diseño de espacios.">
+  <title>Feria Sixseven · Expresiones cuadráticas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ilustraciones vectoriales reutilizables -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <defs>
+      <symbol id="fairground" viewBox="0 0 800 620">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8D7"/><stop offset="1" stop-color="#DCE8D7"/></linearGradient>
+          <linearGradient id="wheelGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B94737"/><stop offset="1" stop-color="#765ce6"/></linearGradient>
+        </defs>
+        <rect width="800" height="620" rx="28" fill="url(#skyGrad)"/>
+        <circle cx="690" cy="86" r="48" fill="#F0C15A"/>
+        <g fill="#fff" opacity=".9"><path d="M95 105c8-24 40-30 57-12 19-22 57-11 60 17 25 3 31 37 4 42H102c-30-4-31-39-7-47Z"/><path d="M520 75c7-19 31-25 44-10 15-18 44-8 47 14 20 3 23 29 2 34h-94c-22-3-24-30 1-38Z"/></g>
+        <path d="M0 432 Q150 370 300 425 T800 412 V620 H0Z" fill="#A8BDA2"/>
+        <path d="M0 500 Q180 455 360 505 T800 485 V620 H0Z" fill="#8EAD8A"/>
+        <path d="M0 548 Q220 510 410 550 T800 530 V620 H0Z" fill="#789B79"/>
+        <!-- Guirnalda de luces -->
+        <path d="M30 210 Q360 280 770 190" fill="none" stroke="#18383B" stroke-width="4"/>
+        <g fill="#F0C15A" stroke="#18383B" stroke-width="2"><circle cx="95" cy="226" r="7"/><circle cx="180" cy="242" r="7"/><circle cx="270" cy="252" r="7"/><circle cx="365" cy="251" r="7"/><circle cx="465" cy="238" r="7"/><circle cx="565" cy="220" r="7"/><circle cx="665" cy="201" r="7"/></g>
+        <!-- Rueda de la fortuna con radios, soportes y cabinas -->
+        <g stroke="#18383B" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M500 245 L365 545 M500 245 L635 545" stroke-width="19" fill="none"/>
+          <path d="M410 445 L590 445 M382 510 L618 510" stroke-width="11" fill="none"/>
+          <path d="M335 548 H665" stroke-width="18" fill="none"/>
+          <path d="M365 545 L382 560 H618 L635 545" fill="#F0C15A" stroke-width="5"/>
+          <circle cx="500" cy="245" r="154" fill="none" stroke="#18383B" stroke-width="13"/>
+          <circle cx="500" cy="245" r="139" fill="none" stroke="#ffffff" stroke-width="5"/>
+          <g stroke="#ffffff" stroke-width="5">
+            <path d="M500 91 V399 M346 245 H654 M391 136 L609 354 M391 354 L609 136"/>
+            <path d="M441 103 L559 387 M358 186 L642 304 M358 304 L642 186 M441 387 L559 103" opacity=".8"/>
+          </g>
+          <circle cx="500" cy="245" r="20" fill="#F0C15A" stroke-width="7"/>
+        </g>
+        <g stroke="#18383B" stroke-width="3">
+          <g><path d="M500 91 V112"/><rect x="479" y="110" width="42" height="37" rx="8" fill="#B94737"/></g>
+          <g><path d="M609 136 L595 155"/><rect x="577" y="151" width="42" height="37" rx="8" fill="#F0C15A"/></g>
+          <g><path d="M654 245 H632"/><rect x="625" y="229" width="42" height="37" rx="8" fill="#1E5C5B"/></g>
+          <g><path d="M609 354 L591 336"/><rect x="574" y="335" width="42" height="37" rx="8" fill="#D7C8DF"/></g>
+          <g><path d="M500 399 V378"/><rect x="479" y="375" width="42" height="37" rx="8" fill="#F0C15A"/></g>
+          <g><path d="M391 354 L408 336"/><rect x="384" y="335" width="42" height="37" rx="8" fill="#A8BDA2"/></g>
+          <g><path d="M346 245 H368"/><rect x="333" y="229" width="42" height="37" rx="8" fill="#B94737"/></g>
+          <g><path d="M391 136 L408 155"/><rect x="384" y="151" width="42" height="37" rx="8" fill="#1E5C5B"/></g>
+        </g>
+        <!-- Taquilla con techo, mostrador y acceso -->
+        <g transform="translate(45 390)">
+          <rect x="0" y="55" width="190" height="130" rx="9" fill="#FFF7E8" stroke="#18383B" stroke-width="6"/>
+          <path d="M-12 62 L20 0 H170 L202 62Z" fill="#B94737" stroke="#18383B" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M31 7 L56 7 L35 58 H10Z M83 7 H108 L101 58 H76Z M135 7 H160 L167 58 H142Z" fill="#F0C15A"/>
+          <rect x="35" y="85" width="120" height="55" rx="5" fill="#DCE8D7" stroke="#18383B" stroke-width="5"/>
+          <path d="M25 150 H165" stroke="#18383B" stroke-width="8"/>
+          <rect x="72" y="152" width="48" height="33" fill="#A8BDA2"/>
+          <text x="95" y="45" text-anchor="middle" font-size="19" font-weight="900" fill="#18383B">BOLETOS</text>
+        </g>
+        <!-- Pórtico de entrada -->
+        <g transform="translate(275 475)" stroke="#18383B" stroke-width="8" stroke-linejoin="round">
+          <path d="M0 100 V0 H145 V100" fill="none"/>
+          <path d="M-13 5 H158" stroke="#F0C15A" stroke-width="20"/>
+          <rect x="38" y="37" width="70" height="63" rx="5" fill="#FFF7E8" stroke-width="5"/>
+          <path d="M55 100 V69 Q73 44 91 69 V100" fill="#B94737" stroke-width="4"/>
+        </g>
+        <!-- Mini escenario a la derecha -->
+        <g transform="translate(680 440)" stroke="#18383B" stroke-width="5" stroke-linejoin="round">
+          <path d="M0 38 L24 0 H102 L126 38Z" fill="#D7C8DF"/>
+          <path d="M12 38 V112 H114 V38" fill="#FFF7E8"/>
+          <rect x="0" y="105" width="126" height="17" rx="3" fill="#B94737"/>
+          <path d="M35 44 V90 M63 44 V90 M91 44 V90" stroke="#F0C15A" stroke-width="7"/>
+        </g>
+        <g fill="#fff" opacity=".85"><circle cx="290" cy="585" r="5"/><circle cx="305" cy="585" r="5"/><circle cx="320" cy="585" r="5"/></g>
+      </symbol>
+
+      <symbol id="ticket-booth" viewBox="0 0 320 190">
+        <ellipse cx="160" cy="174" rx="130" ry="9" fill="#D6D8CB"/>
+        <rect x="64" y="76" width="192" height="91" rx="8" fill="#FFF7E8" stroke="#18383B" stroke-width="5"/>
+        <path d="M45 80 L76 20 H244 L275 80Z" fill="#B94737" stroke="#18383B" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M88 26 H119 L100 75 H69Z M145 26 H176 L168 75 H137Z M202 26 H233 L251 75 H220Z" fill="#F0C15A"/>
+        <rect x="92" y="100" width="136" height="48" rx="5" fill="#DCE8D7" stroke="#18383B" stroke-width="4"/>
+        <path d="M92 151 H228" stroke="#18383B" stroke-width="8"/>
+        <rect x="126" y="154" width="68" height="13" fill="#A8BDA2"/>
+        <text x="160" y="66" text-anchor="middle" font-size="17" font-weight="900" fill="#18383B">ENTRADAS</text>
+      </symbol>
+
+      <symbol id="game-ride" viewBox="0 0 320 190">
+        <ellipse cx="160" cy="174" rx="132" ry="9" fill="#D6D8CB"/>
+        <path d="M65 151 L160 30 L255 151" fill="none" stroke="#18383B" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M93 151 H227" stroke="#18383B" stroke-width="8"/>
+        <circle cx="160" cy="77" r="52" fill="#FFF7E8" stroke="#18383B" stroke-width="6"/>
+        <circle cx="160" cy="77" r="8" fill="#F0C15A" stroke="#18383B" stroke-width="4"/>
+        <g stroke="#18383B" stroke-width="4"><path d="M160 25 V129 M108 77 H212 M123 40 L197 114 M123 114 L197 40"/></g>
+        <g stroke="#18383B" stroke-width="3"><rect x="147" y="18" width="26" height="18" rx="5" fill="#B94737"/><rect x="201" y="67" width="26" height="18" rx="5" fill="#1E5C5B"/><rect x="147" y="118" width="26" height="18" rx="5" fill="#D7C8DF"/><rect x="93" y="67" width="26" height="18" rx="5" fill="#F0C15A"/></g>
+        <rect x="42" y="151" width="236" height="16" rx="6" fill="#A8BDA2" stroke="#18383B" stroke-width="4"/>
+      </symbol>
+
+      <symbol id="food-stall" viewBox="0 0 320 190">
+        <ellipse cx="160" cy="174" rx="130" ry="9" fill="#D6D8CB"/>
+        <rect x="57" y="75" width="206" height="93" rx="7" fill="#FFF7E8" stroke="#18383B" stroke-width="5"/>
+        <path d="M42 78 L64 24 H256 L278 78Z" fill="#1E5C5B" stroke="#18383B" stroke-width="5"/>
+        <path d="M68 27 H100 L91 76 H49Z M132 27 H164 L164 76 H122Z M196 27 H228 L241 76 H199Z" fill="#F0C15A"/>
+        <rect x="83" y="95" width="154" height="48" rx="4" fill="#DCE8D7" stroke="#18383B" stroke-width="4"/>
+        <path d="M73 148 H247" stroke="#18383B" stroke-width="8"/>
+        <rect x="114" y="7" width="92" height="28" rx="8" fill="#B94737" stroke="#18383B" stroke-width="4"/>
+        <text x="160" y="27" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">COMIDA</text>
+      </symbol>
+
+      <symbol id="rest-pergola" viewBox="0 0 320 190">
+        <ellipse cx="160" cy="174" rx="130" ry="9" fill="#D6D8CB"/>
+        <path d="M70 148 V40 M250 148 V40 M55 45 H265" stroke="#18383B" stroke-width="10" stroke-linecap="round"/>
+        <path d="M57 41 L88 18 H232 L263 41Z" fill="#F0C15A" stroke="#18383B" stroke-width="5"/>
+        <path d="M95 26 V42 M135 22 V42 M175 22 V42 M215 26 V42" stroke="#B94737" stroke-width="8"/>
+        <rect x="98" y="111" width="124" height="13" rx="5" fill="#D7C8DF" stroke="#18383B" stroke-width="4"/>
+        <path d="M110 124 V151 M210 124 V151 M95 151 H225" stroke="#18383B" stroke-width="6"/>
+        <g fill="#A8BDA2" stroke="#18383B" stroke-width="3"><circle cx="42" cy="123" r="24"/><circle cx="278" cy="123" r="24"/></g>
+        <path d="M42 148 V164 M278 148 V164" stroke="#18383B" stroke-width="5"/>
+      </symbol>
+
+      <symbol id="stage-structure" viewBox="0 0 320 190">
+        <ellipse cx="160" cy="174" rx="130" ry="9" fill="#D6D8CB"/>
+        <path d="M48 65 L75 18 H245 L272 65Z" fill="#D7C8DF" stroke="#18383B" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M61 65 V150 M259 65 V150 M61 65 H259" stroke="#18383B" stroke-width="8"/>
+        <path d="M61 65 L259 150 M259 65 L61 150" stroke="#F0C15A" stroke-width="5"/>
+        <rect x="46" y="148" width="228" height="18" rx="4" fill="#B94737" stroke="#18383B" stroke-width="5"/>
+        <rect x="26" y="84" width="30" height="58" rx="5" fill="#18383B"/><rect x="264" y="84" width="30" height="58" rx="5" fill="#18383B"/>
+        <path d="M100 88 V139 M160 88 V139 M220 88 V139" stroke="#1E5C5B" stroke-width="8"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="progress-track" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1"><div id="progress-bar"></div></div>
+  <main id="stage" aria-label="Presentación Feria Sixseven">
+    <section class="slide cover active">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>01</span></div>
+      <h2>FERIA<br/>SIXSEVEN</h2>
+      <div class="heroart"><svg viewBox="0 0 800 620" role="img" aria-label="Feria con rueda de la fortuna, taquilla y escenario"><use href="#fairground"/></svg></div>
+      <div class="intro"><p>Expresiones cuadráticas</p><strong>Mateo y Damián</strong><br/>Segundo de secundaria</div>
+    </section>
+
+    <section class="slide sky">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>02</span></div>
+      <h2>¡Bienvenidos a la feria!</h2>
+      <div class="split">
+        <div>
+          <p class="lead">Una feria diseñada con matemáticas.</p>
+          <p>Usamos expresiones cuadráticas para representar dimensiones, calcular superficies y organizar atracciones.</p>
+          <p class="tag">Diseñar · calcular · comprobar</p>
+        </div>
+        <div class="art"><svg viewBox="0 0 800 620" role="img" aria-label="Vista ilustrada de una feria"><use href="#fairground"/></svg></div>
+      </div>
+    </section>
+
+    <section class="slide peach">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>03</span></div>
+      <h2>Nuestro reto</h2>
+      <p class="lead small">Tres espacios, tres superficies por calcular.</p>
+      <div class="zone-grid">
+        <article class="zone-card" style="--accent:var(--coral)">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Taquilla con techo y ventanilla"><use href="#ticket-booth"/></svg>
+          <h3>Puesto principal</h3><p>Recibir a los visitantes y vender boletos.</p><strong>(x+6)(x+2)</strong>
+        </article>
+        <article class="zone-card" style="--accent:var(--purple)">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Rueda de juegos con soportes y cabinas"><use href="#game-ride"/></svg>
+          <h3>Zona de juegos</h3><p>Organizar las atracciones.</p><strong>(x+4)²</strong>
+        </article>
+        <article class="zone-card" style="--accent:var(--teal)">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Puesto de comida con toldo y mostrador"><use href="#food-stall"/></svg>
+          <h3>Zona de comida</h3><p>Preparar y servir alimentos.</p><strong>(2x+3)(x+2)</strong>
+        </article>
+      </div>
+      <p class="note">Área = largo × ancho. Las ilustraciones representan la función de cada espacio.</p>
+    </section>
+
+    <section class="slide lilac">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>04</span></div>
+      <h2>Diseñando los espacios</h2>
+      <div class="step-grid">
+        <article class="step-card" style="--accent:var(--coral)">
+          <h3>Puesto principal</h3>
+          <svg viewBox="0 0 330 180" role="img" aria-label="Modelo de área dividido en cuatro rectángulos">
+            <g font-size="14" font-weight="800" fill="#18383B"><text x="115" y="18" text-anchor="middle">x</text><text x="249" y="18" text-anchor="middle">6</text><text x="29" y="78" text-anchor="middle">x</text><text x="29" y="143" text-anchor="middle">2</text></g>
+            <g stroke="#18383B" stroke-width="2"><rect x="52" y="29" width="126" height="77" rx="5" fill="#1E5C5B"/><rect x="181" y="29" width="98" height="77" rx="5" fill="#F0C15A"/><rect x="52" y="109" width="126" height="43" rx="5" fill="#F3C4B8"/><rect x="181" y="109" width="98" height="43" rx="5" fill="#D7C8DF"/></g>
+            <g fill="#18383B" font-size="19" font-weight="900" text-anchor="middle"><text x="115" y="74">x²</text><text x="230" y="74">6x</text><text x="115" y="137">2x</text><text x="230" y="137" fill="#18383B">12</text></g>
+          </svg>
+          <p class="formula">(x+6)(x+2)</p><p class="formula">x²+2x+6x+12</p><strong>x²+8x+12</strong>
+        </article>
+        <article class="step-card" style="--accent:var(--purple)">
+          <h3>Zona de juegos</h3>
+          <svg viewBox="0 0 330 180" role="img" aria-label="Modelo cuadrado de cuatro partes">
+            <g font-size="14" font-weight="800" fill="#18383B"><text x="115" y="18" text-anchor="middle">x</text><text x="249" y="18" text-anchor="middle">4</text><text x="29" y="78" text-anchor="middle">x</text><text x="29" y="143" text-anchor="middle">4</text></g>
+            <g stroke="#18383B" stroke-width="2"><rect x="52" y="29" width="126" height="77" rx="5" fill="#1E5C5B"/><rect x="181" y="29" width="98" height="77" rx="5" fill="#F0C15A"/><rect x="52" y="109" width="126" height="43" rx="5" fill="#F3C4B8"/><rect x="181" y="109" width="98" height="43" rx="5" fill="#D7C8DF"/></g>
+            <g fill="#18383B" font-size="19" font-weight="900" text-anchor="middle"><text x="115" y="74">x²</text><text x="230" y="74">4x</text><text x="115" y="137">4x</text><text x="230" y="137" fill="#18383B">16</text></g>
+          </svg>
+          <p class="formula">(x+4)(x+4)</p><p class="formula">x²+4x+4x+16</p><strong>x²+8x+16</strong>
+        </article>
+        <article class="step-card" style="--accent:var(--teal)">
+          <h3>Zona de comida</h3>
+          <svg viewBox="0 0 330 180" role="img" aria-label="Modelo de área con lados 2x más 3 y x más 2">
+            <g font-size="14" font-weight="800" fill="#18383B"><text x="115" y="18" text-anchor="middle">2x</text><text x="249" y="18" text-anchor="middle">3</text><text x="29" y="78" text-anchor="middle">x</text><text x="29" y="143" text-anchor="middle">2</text></g>
+            <g stroke="#18383B" stroke-width="2"><rect x="52" y="29" width="126" height="77" rx="5" fill="#1E5C5B"/><rect x="181" y="29" width="98" height="77" rx="5" fill="#F0C15A"/><rect x="52" y="109" width="126" height="43" rx="5" fill="#F3C4B8"/><rect x="181" y="109" width="98" height="43" rx="5" fill="#D7C8DF"/></g>
+            <g fill="#18383B" font-size="19" font-weight="900" text-anchor="middle"><text x="115" y="74">2x²</text><text x="230" y="74">3x</text><text x="115" y="137">4x</text><text x="230" y="137" fill="#18383B">6</text></g>
+          </svg>
+          <p class="formula">(2x+3)(x+2)</p><p class="formula">2x²+4x+3x+6</p><strong>2x²+7x+6</strong>
+        </article>
+      </div>
+      <p class="note">Cada rectángulo representa el producto de una parte del largo por una parte del ancho. Diagramas esquemáticos.</p>
+    </section>
+
+    <section class="slide sky">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>05</span></div>
+      <h2>Operaciones algebraicas</h2>
+      <p>Una reducción agrupa términos de grado 2, grado 1 y constantes.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados; desliza horizontalmente para ver todas las columnas"><table>
+        <thead><tr><th>Resultado</th><th>Coef. x²</th><th>Coef. x</th><th>Constante</th></tr></thead>
+        <tbody>
+          <tr><td>5x²+9x+8</td><td>5</td><td>9</td><td>8</td></tr>
+          <tr><td>4x²+5x+2</td><td>4</td><td>5</td><td>2</td></tr>
+          <tr><td>3x²+24x+12</td><td>3</td><td>24</td><td>12</td></tr>
+          <tr><td>4x²+10x−6</td><td>4</td><td>10</td><td>-6</td></tr>
+          <tr><td>4x²+2x+8</td><td>4</td><td>2</td><td>8</td></tr>
+          <tr><td>3x²−4x+3</td><td>3</td><td>-4</td><td>3</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Se proporcionaron solo los resultados finales; faltan las expresiones iniciales para reconstruir las seis reducciones.</p>
+    </section>
+
+    <section class="slide dark">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>06</span></div>
+      <h2>Sustitución con x = 2</h2>
+      <div class="subgrid">
+        <div>
+          <p class="lead small">Resultados de la hoja</p>
+          <div class="tickets">
+            <div class="ticket" style="--accent:var(--coral)"><small>RESULTADO 1</small><b>24</b></div>
+            <div class="ticket" style="--accent:var(--sun)"><small>RESULTADO 2</small><b>21</b></div>
+            <div class="ticket" style="--accent:var(--teal)"><small>RESULTADO 3</small><b>36</b></div>
+            <div class="ticket" style="--accent:var(--purple)"><small>RESULTADO 4</small><b>13</b></div>
+          </div>
+          <p class="note">Faltan las cuatro expresiones originales para verificar la correspondencia y mostrar sus procedimientos.</p>
+        </div>
+        <div class="method">
+          <h3>¿Cómo se sustituye?</h3>
+          <p>1. Reemplazar cada x por 2.</p>
+          <p>2. Resolver las potencias.</p>
+          <p>3. Realizar las multiplicaciones.</p>
+          <p>4. Sumar y restar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide peach">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>07</span></div>
+      <h2>Creamos nuevos espacios</h2>
+      <div class="new-grid">
+        <article class="new-card" style="--accent:var(--teal)">
+          <div class="mini"><svg viewBox="0 0 320 190" role="img" aria-label="Zona de descanso con pérgola y bancas"><use href="#rest-pergola"/></svg></div>
+          <span class="tag">PROPUESTA 01</span><h3>Zona de descanso</h3>
+          <p>(x+3)² = (x+3)(x+3)</p>
+          <p>= x²+3x+3x+9</p>
+          <p>= x²+6x+9</p>
+          <p>Con x = 2: 2²+6(2)+9</p>
+          <p>= 4+12+9</p>
+          <strong>25 u²</strong>
+        </article>
+        <article class="new-card" style="--accent:var(--purple)">
+          <div class="mini"><svg viewBox="0 0 320 190" role="img" aria-label="Escenario con techo, columnas y plataforma"><use href="#stage-structure"/></svg></div>
+          <span class="tag">PROPUESTA 02</span><h3>Escenario</h3>
+          <p>(2x+5)(x+1)</p>
+          <p>= 2x²+2x+5x+5</p>
+          <p>= 2x²+7x+5</p>
+          <p>Con x = 2: 2(2²)+7(2)+5</p>
+          <p>= 8+14+5</p>
+          <strong>27 u²</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide sky">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>08</span></div>
+      <h2>El plano de Feria Sixseven</h2>
+      <div class="map">
+        <svg viewBox="0 0 1100 430" role="img" aria-label="Plano de feria con cinco espacios conectados por caminos peatonales">
+          <defs>
+            <pattern id="grassDots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2" fill="#A8BDA2" opacity=".32"/><circle cx="25" cy="23" r="2" fill="#A8BDA2" opacity=".25"/></pattern>
+          </defs>
+          <rect x="5" y="5" width="1090" height="416" rx="24" fill="#DCE8D7" stroke="#789B79" stroke-width="3"/>
+          <rect x="5" y="5" width="1090" height="416" rx="24" fill="url(#grassDots)"/>
+          <!-- Caminos peatonales: una ruta central con ramales hacia cada zona -->
+          <g fill="none" stroke="#FFF7E8" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M550 405 V221 H185 V145"/>
+            <path d="M550 221 V145"/>
+            <path d="M550 221 H915 V145"/>
+            <path d="M185 221 V286"/>
+            <path d="M915 221 V286"/>
+          </g>
+          <g fill="none" stroke="#d7cdb3" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 12">
+            <path d="M550 400 V221 H185 V145"/><path d="M550 221 V145"/><path d="M550 221 H915 V145"/><path d="M185 221 V286"/><path d="M915 221 V286"/>
+          </g>
+          <!-- Arboles y bancas -->
+          <g fill="#65b978" stroke="#2d7652" stroke-width="2"><circle cx="43" cy="49" r="18"/><circle cx="1055" cy="47" r="18"/><circle cx="45" cy="385" r="17"/><circle cx="1055" cy="384" r="18"/><circle cx="332" cy="365" r="13"/><circle cx="770" cy="365" r="13"/></g>
+          <g stroke="#18383B" stroke-width="4" stroke-linecap="round"><path d="M310 363 H350 M315 372 H345 M750 363 H790 M755 372 H785"/></g>
+          <!-- Zonas superiores -->
+          <g stroke="#18383B" stroke-width="3">
+            <rect x="70" y="25" width="230" height="120" rx="15" fill="#F3C4B8"/>
+            <rect x="435" y="25" width="230" height="120" rx="15" fill="#D7C8DF"/>
+            <rect x="800" y="25" width="230" height="120" rx="15" fill="#DCE8D7"/>
+            <rect x="70" y="286" width="230" height="105" rx="15" fill="#F0C15A"/>
+            <rect x="800" y="286" width="230" height="105" rx="15" fill="#D7C8DF"/>
+          </g>
+          <!-- Pequeños iconos funcionales dentro de las zonas -->
+          <g transform="translate(95 32)"><rect x="0" y="18" width="62" height="51" rx="5" fill="#fff" stroke="#18383B" stroke-width="3"/><path d="M-5 20 L10 0 H52 L67 20Z" fill="#B94737" stroke="#18383B" stroke-width="3"/><rect x="15" y="35" width="32" height="20" fill="#DCE8D7" stroke="#18383B" stroke-width="2"/></g>
+          <g transform="translate(470 28)" stroke="#18383B" stroke-width="3"><circle cx="42" cy="40" r="31" fill="#fff"/><path d="M42 9 V71 M11 40 H73 M20 18 L64 62 M20 62 L64 18"/><circle cx="42" cy="40" r="7" fill="#F0C15A"/></g>
+          <g transform="translate(825 32)"><rect x="0" y="24" width="65" height="43" rx="5" fill="#fff" stroke="#18383B" stroke-width="3"/><path d="M-6 26 L8 0 H57 L71 26Z" fill="#1E5C5B" stroke="#18383B" stroke-width="3"/><path d="M12 3 H27 L22 24 H7Z M39 3 H54 L60 24 H45Z" fill="#F0C15A"/></g>
+          <g transform="translate(95 293)" stroke="#18383B" stroke-width="3"><path d="M0 35 V4 H91 M91 35 V4 M-6 5 L7 -7 H78 L97 5Z" fill="#F0C15A"/><rect x="22" y="38" width="48" height="8" rx="3" fill="#D7C8DF"/><path d="M26 46 V62 M66 46 V62"/></g>
+          <g transform="translate(825 292)" stroke="#18383B" stroke-width="3"><path d="M0 20 L13 0 H80 L93 20Z" fill="#D7C8DF"/><path d="M7 20 V60 M86 20 V60 M7 20 H86" fill="none"/><rect x="0" y="58" width="93" height="10" rx="3" fill="#B94737"/></g>
+          <g fill="#18383B" font-family="Arial,sans-serif" font-weight="900" font-size="17">
+            <text x="175" y="133" text-anchor="middle">PUESTO PRINCIPAL</text>
+            <text x="550" y="133" text-anchor="middle">ZONA DE JUEGOS</text>
+            <text x="915" y="133" text-anchor="middle">ZONA DE COMIDA</text>
+            <text x="185" y="383" text-anchor="middle">ZONA DE DESCANSO</text>
+            <text x="915" y="383" text-anchor="middle">ESCENARIO</text>
+          </g>
+          <!-- Plaza central -->
+          <circle cx="550" cy="221" r="56" fill="#F0C15A" stroke="#18383B" stroke-width="4"/>
+          <circle cx="550" cy="221" r="43" fill="#FFF7E8" stroke="#B94737" stroke-width="3" stroke-dasharray="5 5"/>
+          <g fill="#18383B" font-size="15" font-weight="900" text-anchor="middle"><text x="550" y="216">PLAZA</text><text x="550" y="235">CENTRAL</text></g>
+          <!-- Entrada con pórtico en el extremo del camino -->
+          <g transform="translate(492 354)" stroke="#18383B" stroke-width="4" stroke-linejoin="round"><path d="M0 35 V0 H116 V35" fill="none"/><path d="M-6 3 H122" stroke="#B94737" stroke-width="12"/><rect x="38" y="14" width="40" height="21" rx="4" fill="#fff"/></g>
+          <text x="550" y="416" fill="#18383B" text-anchor="middle" font-size="15" font-weight="900">ENTRADA / SALIDA</text>
+        </svg>
+        <div class="mobile-map" aria-label="Recorrido de la feria: entrada, plaza central y cinco zonas conectadas">
+          <div class="map-entry">ENTRADA PRINCIPAL</div>
+          <div class="map-connector"></div>
+          <div class="map-plaza">PLAZA CENTRAL</div>
+          <div class="map-zones">
+            <div><span>ZONA 01</span>Puesto principal</div>
+            <div><span>ZONA 02</span>Juegos</div>
+            <div><span>ZONA 03</span>Comida</div>
+            <div><span>ZONA 04</span>Descanso</div>
+            <div><span>ZONA 05</span>Escenario</div>
+          </div>
+          <div class="map-connector"></div>
+          <div class="map-exit">REGRESO A LA SALIDA</div>
+        </div>
+      </div>
+      <p class="note map-note">Plano conceptual, no a escala. Los cinco espacios tienen conexión peatonal con la plaza central y la entrada.</p>
+    </section>
+
+    <section class="slide lilac">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>09</span></div>
+      <h2>Todos nuestros resultados</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados; desliza horizontalmente para ver todas las columnas"><table>
+        <thead><tr><th>Espacio</th><th>Expresión</th><th>Forma desarrollada</th><th>Área con x = 2</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="4">ESPACIOS ORIGINALES · CÁLCULO INDEPENDIENTE</td></tr>
+          <tr><td>Puesto principal</td><td>(x+6)(x+2)</td><td>x²+8x+12</td><td>32 u²</td></tr>
+          <tr><td>Juegos</td><td>(x+4)²</td><td>x²+8x+16</td><td>36 u²</td></tr>
+          <tr><td>Comida</td><td>(2x+3)(x+2)</td><td>2x²+7x+6</td><td>28 u²</td></tr>
+          <tr class="group"><td colspan="4">NUEVAS PROPUESTAS</td></tr>
+          <tr><td>Descanso</td><td>(x+3)²</td><td>x²+6x+9</td><td>25 u²</td></tr>
+          <tr><td>Escenario</td><td>(2x+5)(x+1)</td><td>2x²+7x+5</td><td>27 u²</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Los cuatro resultados de la hoja (24, 21, 36, 13) se mantienen separados hasta identificar sus expresiones originales.</p>
+    </section>
+
+    <section class="slide dark">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>10</span></div>
+      <h2>¿Qué aprendimos?</h2>
+      <div class="split">
+        <div>
+          <p class="lead">De una expresión a un espacio real.</p>
+          <p>Las expresiones cuadráticas nos permiten calcular superficies, comparar tamaños y planear cómo distribuir las atracciones antes de construirlas.</p>
+          <p class="tag">¡El álgebra también se vive!</p>
+        </div>
+        <div class="art"><svg viewBox="0 0 800 620" role="img" aria-label="Feria colorida al aire libre"><use href="#fairground"/></svg></div>
+      </div>
+    </section>
+
+    <section class="slide cover">
+      <div class="eyebrow">SIXSEVEN / MATEMÁTICAS <span>11</span></div>
+      <div class="closing-copy">
+        <h2>¡NOS VEMOS<br/>EN LA FERIA!</h2>
+        <p class="lead">Mateo y Damián</p>
+        <p>Gracias por acompañarnos.</p>
+      </div>
+      <div class="heroart"><svg viewBox="0 0 800 620" role="img" aria-label="Feria Sixseven con atracciones y puestos"><use href="#fairground"/></svg></div>
+    </section>
+
+    <span id="count" aria-live="polite">1 / 11</span>
+  </main>
+  <nav id="controls" aria-label="Controles de presentación">
+    <button id="prev" type="button" aria-label="Diapositiva anterior">←</button>
+    <span class="hint">Usa los botones o desliza para avanzar · F pantalla completa</span>
+    <button id="next" type="button" aria-label="Siguiente diapositiva">→</button>
+  </nav>
+  <script>
+    const stage = document.getElementById('stage');
+    const slides = [...document.querySelectorAll('.slide')];
+    const count = document.getElementById('count');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let current = 0;
+    function show(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      count.textContent = `${current + 1} / ${slides.length}`;
+      slides[current].scrollTop = 0;
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    }
+    function fit() {
+      document.documentElement.style.setProperty('--scale', 1);
+    }
+    function toggleFullscreen() {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else document.documentElement.requestFullscreen?.();
+    }
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    let touchStartX = 0;
+    let touchStartY = 0;
+    stage.addEventListener('touchstart', (event) => {
+      if (!event.touches || event.touches.length !== 1) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', (event) => {
+      if (!event.changedTouches || event.changedTouches.length !== 1) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === ' ') { event.preventDefault(); show(current + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
+      if (event.key.toLowerCase() === 'f') toggleFullscreen();
+    });
+    window.addEventListener('resize', fit);
+    fit();
+    show(0);
+  </script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
